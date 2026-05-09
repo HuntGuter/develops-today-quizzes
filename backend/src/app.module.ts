@@ -1,10 +1,28 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { ConfigModule, ConfigService } from '@nestjs/config';
+import { TypeOrmModule } from '@nestjs/typeorm';
+
+import { QuizzesModule } from './quizzes/quizzes.module';
 
 @Module({
-  imports: [],
-  controllers: [AppController],
-  providers: [AppService],
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
+
+    TypeOrmModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (configService: ConfigService) => ({
+        type: 'sqljs',
+        location:
+          configService.get<string>('DB_DATABASE') || 'quiz-builder.sqlite',
+        autoSave: true,
+        autoLoadEntities: true,
+        synchronize: true,
+      }),
+    }),
+
+    QuizzesModule,
+  ],
 })
 export class AppModule {}

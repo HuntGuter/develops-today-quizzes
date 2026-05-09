@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { QuizList } from "@/components/quiz-list";
 import { Button } from "@/components/ui/button";
+import { ROUTES } from "@/constants/routes";
 
 export default function QuizzesPage() {
   return (
@@ -15,7 +16,7 @@ export default function QuizzesPage() {
         </div>
 
         <Button asChild>
-          <Link href="/create">Create quiz</Link>
+          <Link href={ROUTES.create}>Create quiz</Link>
         </Button>
       </div>
 

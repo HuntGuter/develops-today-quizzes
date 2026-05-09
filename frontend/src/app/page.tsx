@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
+import { ROUTES } from "@/constants/routes";
 
 export default function HomePage() {
   return (
@@ -15,11 +16,11 @@ export default function HomePage() {
 
       <div className="flex flex-wrap gap-3">
         <Button asChild>
-          <Link href="/create">Create quiz</Link>
+          <Link href={ROUTES.create}>Create quiz</Link>
         </Button>
 
         <Button asChild variant="outline">
-          <Link href="/quizzes">View quizzes</Link>
+          <Link href={ROUTES.quizzes}>View quizzes</Link>
         </Button>
       </div>
     </section>

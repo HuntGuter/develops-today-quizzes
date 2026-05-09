@@ -5,6 +5,7 @@ import Link from "next/link";
 import { QuizDeleteButton } from "@/components/quiz-delete-button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ROUTES } from "@/constants/routes";
 import { useGetQuizzesQuery } from "@/store/api/quizzes-api";
 
 export function QuizList() {
@@ -47,7 +48,7 @@ export function QuizList() {
           <CardHeader className="flex flex-row items-start justify-between gap-4">
             <div className="space-y-2">
               <CardTitle>
-                <Link href={`/quizzes/${quiz.id}`} className="hover:underline">
+                <Link href={ROUTES.quiz(quiz.id)} className="hover:underline">
                   {quiz.title}
                 </Link>
               </CardTitle>

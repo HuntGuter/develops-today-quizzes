@@ -5,6 +5,7 @@ import Link from "next/link";
 import { QuizQuestionPreview } from "@/components/quiz-question-preview";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
+import { ROUTES } from "@/constants/routes";
 import { useGetQuizQuery } from "@/store/api/quizzes-api";
 
 type QuizDetailProps = {
@@ -29,7 +30,7 @@ export function QuizDetail({ quizId }: QuizDetailProps) {
           </Button>
 
           <Button asChild>
-            <Link href="/quizzes">Back to quizzes</Link>
+            <Link href={ROUTES.quizzes}>Back to quizzes</Link>
           </Button>
         </div>
       </div>
@@ -40,7 +41,7 @@ export function QuizDetail({ quizId }: QuizDetailProps) {
     <section className="space-y-6">
       <div className="space-y-3">
         <Button asChild variant="outline">
-          <Link href="/quizzes">Back to quizzes</Link>
+          <Link href={ROUTES.quizzes}>Back to quizzes</Link>
         </Button>
 
         <div>
